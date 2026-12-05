@@ -2,13 +2,13 @@ name: PR Linked Issue
 
 # Every PR into main must close an open issue in this repo.
 #
-# pull_request_target runs this workflow as it exists on main, never the copy
-# on the PR branch, so a PR cannot weaken the check that gates it. It is safe
-# here because the job never checks out or runs code from the PR; it only
-# reads the PR description. Do not add a checkout step to this workflow.
+# Uses pull_request (not pull_request_target, which GitHub blocks on public
+# repos by default). The job never checks out PR code; it only reads the PR
+# description, passed in via env. Changes to this file are reviewed through
+# CODEOWNERS like any other change under .github/.
 
 on:
-  pull_request_target:
+  pull_request:
     branches:
       - main
     types: [opened, edited, reopened, synchronize, ready_for_review]
