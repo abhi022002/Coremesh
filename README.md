@@ -17,12 +17,12 @@ issue ──▶ branch on your fork ──▶ pull request ──▶ CI (Go Test
 1. **Pick an issue.** Each assignment is a GitHub issue. Comment on it before you start.
 2. **Branch on your fork.** Name it `<your-initials>/<issue-number>-<short-topic>`, for example `sr/12-worker-pool`.
 3. **Build it.** Include code, tests and a module README (see [Every assignment includes](#every-assignment-includes)).
-4. **Open a pull request** against `main` and fill in every section of the template. Write `Closes #<issue>` so the issue closes on merge.
-5. **CI must pass.** The `Go Tests` check runs gofmt, `go vet`, race-enabled tests and a build.
+4. **Open a pull request** against `main` and fill in every section of the template. Write `Closes #<issue>` so the issue closes on merge; a PR with no linked open issue cannot merge.
+5. **CI must pass.** `Go Tests` runs gofmt, `go vet`, race-enabled tests and a build. `Linked Issue` checks the PR closes an open issue.
 6. **Review.** Expect comments. Push fixes to the same branch; resolve each thread once it's addressed.
 7. **Merge.** The maintainer squash-merges once it's approved.
 
-`main` is protected: nothing is pushed to it directly, and nothing merges without a green CI run and an approval.
+`main` is protected: nothing is pushed to it directly, and nothing merges without a linked issue, a green CI run and an approval.
 
 ## Getting started
 
@@ -114,7 +114,9 @@ Coremesh/
 ├── 11-distributed-systems/
 ├── projects/              # capstone projects
 └── .github/
-    ├── workflows/go-ci.yml
+    ├── workflows/
+    │   ├── go-ci.yml
+    │   └── pr-linked-issue.yml
     ├── pull_request_template.md
     └── CODEOWNERS
 ```

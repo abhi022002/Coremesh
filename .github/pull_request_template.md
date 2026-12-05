@@ -1,6 +1,10 @@
 ## What does this PR do?
 
-<!-- One or two sentences. Link the issue so it closes on merge. -->
+<!--
+One or two sentences.
+REQUIRED: link an open issue below (Closes / Fixes / Resolves #<number>).
+The "Linked Issue" check blocks the merge without one.
+-->
 
 Closes #
 
