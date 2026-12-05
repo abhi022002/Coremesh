@@ -1,0 +1,9 @@
+# Code owners are automatically requested for review on every PR.
+# Later rules take precedence over earlier ones.
+# Docs: https://docs.github.com/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Default owner for everything in the repo
+*                   @abhi022002
+
+# CI and repo configuration
+/.github/           @abhi022002
