@@ -55,37 +55,22 @@ git push origin main
 
 ## Roadmap
 
-Four phases over roughly six and a half months. The pace bends around exams; finishing each module properly matters more than the calendar.
+Modules build on each other, so work through them in order. The pace bends around exams; finishing each module properly matters more than the calendar.
 
-### Phase 1: Go foundations (weeks 1–5)
+### Modules
 
 | Module | Topics | Deliverable |
 |---|---|---|
 | `00-go-basics` | Types, slices, maps, structs, methods, interfaces, errors, packages, modules, table-driven tests | CLI word-frequency counter with tests |
 | `01-go-concurrency` | Goroutines, channels, `select`, `sync.Mutex`/`WaitGroup`/`Once`, `context`, the race detector | Concurrent file downloader with cancellation and timeouts |
 | `02-data-structures` | Generics, linked list, stack, queue, heap, hash map, LRU cache, benchmarks | Generic LRU cache with benchmarks |
-
-### Phase 2: Building services (weeks 6–14)
-
-| Module | Topics | Deliverable |
-|---|---|---|
 | `03-http-server` | `net/http`, handlers, routing, middleware, JSON, structured logging (`log/slog`), graceful shutdown | HTTP server with logging and recovery middleware |
 | `04-rest-apis` | Resource design, status codes, validation, pagination, versioning, `httptest` | CRUD API for a todo/notes service, fully tested |
 | `05-aerospike` | Namespaces, sets, records and bins, primary-key reads and writes, TTLs, generation checks (optimistic concurrency), batch reads, secondary indexes, map and list operations, the Go client | Move the API from in-memory storage to Aerospike |
 | `06-postgresql` | Relational modelling, migrations, `pgx`, joins, transactions, indexes, connection pools, `EXPLAIN` | Add relational data to the API in Postgres; write up when you'd pick Postgres over Aerospike and why |
 | `07-redis` | Data types, TTLs, cache-aside, invalidation, atomic counters | Add caching in front of Postgres and measure the difference |
-
-### Phase 3: Production readiness (weeks 15–19)
-
-| Module | Topics | Deliverable |
-|---|---|---|
 | `08-kafka` | Topics, partitions, producers, consumer groups, offsets, at-least-once delivery, idempotent consumers | Event pipeline: API publishes events, a worker consumes them |
 | `09-docker` | Dockerfiles, multi-stage builds, Docker Compose, health checks, config via env vars | Run the API, Aerospike, Postgres, Redis and Kafka with one `docker compose up` |
-
-### Phase 4: Systems thinking (weeks 20–26)
-
-| Module | Topics | Deliverable |
-|---|---|---|
 | `10-system-design` | Scalability, load balancing, caching layers, replication, sharding, CAP, writing design docs | Design docs for two systems before building them |
 | `11-distributed-systems` | Consistency models, consistent hashing, leader election, Raft basics, retries, idempotency | Consistent-hashing ring with node add/remove |
 
