@@ -55,7 +55,7 @@ git push origin main
 
 ## Roadmap
 
-Four phases over roughly six months. The pace bends around exams; finishing each module properly matters more than the calendar.
+Four phases over roughly six and a half months. The pace bends around exams; finishing each module properly matters more than the calendar.
 
 ### Phase 1: Go foundations (weeks 1–5)
 
@@ -65,28 +65,29 @@ Four phases over roughly six months. The pace bends around exams; finishing each
 | `01-go-concurrency` | Goroutines, channels, `select`, `sync.Mutex`/`WaitGroup`/`Once`, `context`, the race detector | Concurrent file downloader with cancellation and timeouts |
 | `02-data-structures` | Generics, linked list, stack, queue, heap, hash map, LRU cache, benchmarks | Generic LRU cache with benchmarks |
 
-### Phase 2: Building services (weeks 6–12)
+### Phase 2: Building services (weeks 6–14)
 
 | Module | Topics | Deliverable |
 |---|---|---|
 | `03-http-server` | `net/http`, handlers, routing, middleware, JSON, structured logging (`log/slog`), graceful shutdown | HTTP server with logging and recovery middleware |
 | `04-rest-apis` | Resource design, status codes, validation, pagination, versioning, `httptest` | CRUD API for a todo/notes service, fully tested |
-| `05-postgresql` | Schema design, migrations, `pgx`, transactions, indexes, connection pools, `EXPLAIN` | Move the API from in-memory storage to Postgres |
-| `06-redis` | Data types, TTLs, cache-aside, invalidation, atomic counters | Add caching to the API and measure the difference |
+| `05-aerospike` | Namespaces, sets, records and bins, primary-key reads and writes, TTLs, generation checks (optimistic concurrency), batch reads, secondary indexes, map and list operations, the Go client | Move the API from in-memory storage to Aerospike |
+| `06-postgresql` | Relational modelling, migrations, `pgx`, joins, transactions, indexes, connection pools, `EXPLAIN` | Add relational data to the API in Postgres; write up when you'd pick Postgres over Aerospike and why |
+| `07-redis` | Data types, TTLs, cache-aside, invalidation, atomic counters | Add caching in front of Postgres and measure the difference |
 
-### Phase 3: Production readiness (weeks 13–17)
-
-| Module | Topics | Deliverable |
-|---|---|---|
-| `07-kafka` | Topics, partitions, producers, consumer groups, offsets, at-least-once delivery, idempotent consumers | Event pipeline: API publishes events, a worker consumes them |
-| `08-docker` | Dockerfiles, multi-stage builds, Docker Compose, health checks, config via env vars | Run the API, Postgres, Redis and Kafka with one `docker compose up` |
-
-### Phase 4: Systems thinking (weeks 18–24)
+### Phase 3: Production readiness (weeks 15–19)
 
 | Module | Topics | Deliverable |
 |---|---|---|
-| `09-system-design` | Scalability, load balancing, caching layers, replication, sharding, CAP, writing design docs | Design docs for two systems before building them |
-| `10-distributed-systems` | Consistency models, consistent hashing, leader election, Raft basics, retries, idempotency | Consistent-hashing ring with node add/remove |
+| `08-kafka` | Topics, partitions, producers, consumer groups, offsets, at-least-once delivery, idempotent consumers | Event pipeline: API publishes events, a worker consumes them |
+| `09-docker` | Dockerfiles, multi-stage builds, Docker Compose, health checks, config via env vars | Run the API, Aerospike, Postgres, Redis and Kafka with one `docker compose up` |
+
+### Phase 4: Systems thinking (weeks 20–26)
+
+| Module | Topics | Deliverable |
+|---|---|---|
+| `10-system-design` | Scalability, load balancing, caching layers, replication, sharding, CAP, writing design docs | Design docs for two systems before building them |
+| `11-distributed-systems` | Consistency models, consistent hashing, leader election, Raft basics, retries, idempotency | Consistent-hashing ring with node add/remove |
 
 ### Projects
 
@@ -95,10 +96,10 @@ Projects pull several modules together. Each starts with a short design doc in i
 | Project | Builds on | What it teaches |
 |---|---|---|
 | `projects/concurrent-worker-pool` | 01 | Bounded concurrency, backpressure, graceful shutdown |
-| `projects/url-shortener` | 03–06 | End-to-end service: API, storage, caching |
-| `projects/rate-limiter` | 01, 06 | Token bucket and sliding window, local and Redis-backed |
-| `projects/job-queue` | 05, 07, 08 | Durable background jobs, retries, dead-letter handling |
-| `projects/distributed-cache` | 09, 10 | Partitioning, replication, node failure |
+| `projects/url-shortener` | 03–05, 07 | End-to-end service: API, Aerospike storage with TTLs, caching |
+| `projects/rate-limiter` | 01, 07 | Token bucket and sliding window, local and Redis-backed |
+| `projects/job-queue` | 06, 08, 09 | Durable background jobs, retries, dead-letter handling |
+| `projects/distributed-cache` | 10, 11 | Partitioning, replication, node failure |
 
 ## Every assignment includes
 
@@ -125,7 +126,7 @@ Coremesh/
 ├── cmd/coremesh/          # entry point
 ├── 00-go-basics/          # one folder per module, added as each module starts
 ├── …
-├── 10-distributed-systems/
+├── 11-distributed-systems/
 ├── projects/              # capstone projects
 └── .github/
     ├── workflows/go-ci.yml
@@ -140,12 +141,13 @@ Coremesh/
 - [ ] 02 · Data structures
 - [ ] 03 · HTTP server
 - [ ] 04 · REST APIs
-- [ ] 05 · PostgreSQL
-- [ ] 06 · Redis
-- [ ] 07 · Kafka
-- [ ] 08 · Docker
-- [ ] 09 · System design
-- [ ] 10 · Distributed systems
+- [ ] 05 · Aerospike
+- [ ] 06 · PostgreSQL
+- [ ] 07 · Redis
+- [ ] 08 · Kafka
+- [ ] 09 · Docker
+- [ ] 10 · System design
+- [ ] 11 · Distributed systems
 - [ ] Project · Concurrent worker pool
 - [ ] Project · URL shortener
 - [ ] Project · Rate limiter
