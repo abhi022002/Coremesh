@@ -1,0 +1,15 @@
+# Buf configuration: https://buf.build/docs/configuration/v2/buf-yaml/
+version: v2
+
+modules:
+  # Proto files live under proto/, so the package coremesh.<service>.v1
+  # maps to proto/coremesh/<service>/v1/.
+  - path: proto
+
+lint:
+  use:
+    - STANDARD
+
+breaking:
+  use:
+    - FILE
