@@ -1,0 +1,43 @@
+name: Proto CI
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Buf Lint
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      # The job always runs (no path filters) so the required check always
+      # reports. With no .proto files yet, it passes without running buf.
+      - name: Find proto files
+        id: protos
+        run: |
+          if git ls-files '*.proto' | grep -q .; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+            echo "No .proto files in the repo yet; skipping buf lint."
+          fi
+
+      - name: Install buf
+        if: steps.protos.outputs.found == 'true'
+        uses: bufbuild/buf-action@v1
+        with:
+          setup_only: true
+
+      - name: Lint
+        if: steps.protos.outputs.found == 'true'
+        run: buf lint

@@ -37,6 +37,7 @@ go test -race ./...
 - [ ] `gofmt -l .` prints nothing
 - [ ] `go vet ./...` passes
 - [ ] `go test -race ./...` passes locally
+- [ ] `buf lint` passes (if any `.proto` changed)
 - [ ] Added or updated tests for the new behaviour (including edge cases and failure paths)
 - [ ] Every error is handled or returned with context (`fmt.Errorf("...: %w", err)`), none silently ignored
 - [ ] No goroutine leaks; shared state is protected (mutex/channels) and the race detector is clean
