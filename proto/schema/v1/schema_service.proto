@@ -16,6 +16,7 @@ message CreateVaultResponse {
   Vault vault = 1;
 }
 
+
 // Get Vault
 message GetVaultRequest {
   string vault_id = 1;

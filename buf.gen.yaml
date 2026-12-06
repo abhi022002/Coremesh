@@ -10,3 +10,4 @@ plugins:
     out: proto/pb
     opt:
       - paths=source_relative
+      

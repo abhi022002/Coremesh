@@ -9,6 +9,7 @@ option go_package = "github.com/abhi022002/Coremesh/pb/schema/v1;schemav1";
 
 // Vault resource
 message Vault {
+    
   string name = 1 [(google.api.field_behavior) = IMMUTABLE];
 
   string display_name = 2;
