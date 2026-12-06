@@ -2,22 +2,39 @@ syntax = "proto3";
 
 package schema.v1;
 
-option go_package = "github.com/abhi022002/Coremesh/gen/schema/v1;schemav1";
+import "schema/v1/vault.proto";
 
-import "schema/v1/create_vault.proto";
-import "schema/v1/get_vault.proto";
-import "schema/v1/delete_vault.proto";
+option go_package = "github.com/abhi022002/Coremesh/pb/schema/v1;schemav1";
 
+// Create Vault
+message CreateVaultRequest {
+  string vault_id = 1;
+  string display_name = 2;
+}
+
+message CreateVaultResponse {
+  Vault vault = 1;
+}
+
+// Get Vault
+message GetVaultRequest {
+  string vault_id = 1;
+}
+
+message GetVaultResponse {
+  Vault vault = 1;
+}
+
+// Delete Vault
+message DeleteVaultRequest {
+  string vault_id = 1;
+}
+
+message DeleteVaultResponse {}
+
+// Service definition
 service SchemaService {
-
-    //rpc for the Vault
-    rpc CreateVault(CreateVaultRequest) returns (CreateVaultResponse);
-    rpc GetVault(GetVaultRequest) returns (GetVaultResponse);
-    rpc DeleteVault(DeleteVaultRequest) returns (DeleteVaultResponse);
-
-    //rpc for the students
-    rpc CreateStudent(CreateStudentRequest) returns (CreateStudentResponse);
-    rpc GetStudent(GetStudentRequest) returns (GetStudentResponse);
-    rpc DeleteStudent(DeleteStudentRequest) returns (DeleteStudentResponse);
-
+  rpc CreateVault(CreateVaultRequest) returns (CreateVaultResponse);
+  rpc GetVault(GetVaultRequest) returns (GetVaultResponse);
+  rpc DeleteVault(DeleteVaultRequest) returns (DeleteVaultResponse);
 }

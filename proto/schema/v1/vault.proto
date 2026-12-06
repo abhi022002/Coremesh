@@ -2,38 +2,16 @@ syntax = "proto3";
 
 package schema.v1;
 
-option go_package = "github.com/abhi022002/Coremesh/gen/schema/v1;schemav1";
-
 import "google/api/field_behavior.proto";
 import "google/protobuf/timestamp.proto";
 
-// defining vault proto
+option go_package = "github.com/abhi022002/Coremesh/pb/schema/v1;schemav1";
+
+// Vault resource
 message Vault {
-    string name = 1 [
-        (google.api.field_behavior) = IMMUTABLE
-    ];
+  string name = 1 [(google.api.field_behavior) = IMMUTABLE];
 
-    string display_name = 2;
+  string display_name = 2;
 
-     
-    google.protobuf.Timestamp create_time = 3 [
-        (google.api.field_behavior) = OUTPUT_ONLY
-    ];
+  google.protobuf.Timestamp create_time = 3 [(google.api.field_behavior) = OUTPUT_ONLY];
 }
-
-// defining student proto
-message Student {
-    string enrollment_number = 1[
-        (google.api.field_behavior) = IMMUTABLE
-    ];
-    string student_name = 2;
-    int32 age = 3;
-    string grade = 4;
-    double marks = 5;
-    repeated string subjects = 6;
-    bool is_passed = 7;
-
-    //forign key
-    string vault_id = 8;
-}
-

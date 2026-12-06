@@ -23,7 +23,7 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// defining vault proto
+// Vault resource
 type Vault struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
@@ -84,108 +84,6 @@ func (x *Vault) GetCreateTime() *timestamppb.Timestamp {
 	return nil
 }
 
-// defining student proto
-type Student struct {
-	state            protoimpl.MessageState `protogen:"open.v1"`
-	EnrollmentNumber string                 `protobuf:"bytes,1,opt,name=enrollment_number,json=enrollmentNumber,proto3" json:"enrollment_number,omitempty"`
-	StudentName      string                 `protobuf:"bytes,2,opt,name=student_name,json=studentName,proto3" json:"student_name,omitempty"`
-	Age              int32                  `protobuf:"varint,3,opt,name=age,proto3" json:"age,omitempty"`
-	Grade            string                 `protobuf:"bytes,4,opt,name=grade,proto3" json:"grade,omitempty"`
-	Marks            float64                `protobuf:"fixed64,5,opt,name=marks,proto3" json:"marks,omitempty"`
-	Subjects         []string               `protobuf:"bytes,6,rep,name=subjects,proto3" json:"subjects,omitempty"`
-	IsPassed         bool                   `protobuf:"varint,7,opt,name=is_passed,json=isPassed,proto3" json:"is_passed,omitempty"`
-	// forign key
-	VaultId       string `protobuf:"bytes,8,opt,name=vault_id,json=vaultId,proto3" json:"vault_id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *Student) Reset() {
-	*x = Student{}
-	mi := &file_schema_v1_vault_proto_msgTypes[1]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *Student) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*Student) ProtoMessage() {}
-
-func (x *Student) ProtoReflect() protoreflect.Message {
-	mi := &file_schema_v1_vault_proto_msgTypes[1]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use Student.ProtoReflect.Descriptor instead.
-func (*Student) Descriptor() ([]byte, []int) {
-	return file_schema_v1_vault_proto_rawDescGZIP(), []int{1}
-}
-
-func (x *Student) GetEnrollmentNumber() string {
-	if x != nil {
-		return x.EnrollmentNumber
-	}
-	return ""
-}
-
-func (x *Student) GetStudentName() string {
-	if x != nil {
-		return x.StudentName
-	}
-	return ""
-}
-
-func (x *Student) GetAge() int32 {
-	if x != nil {
-		return x.Age
-	}
-	return 0
-}
-
-func (x *Student) GetGrade() string {
-	if x != nil {
-		return x.Grade
-	}
-	return ""
-}
-
-func (x *Student) GetMarks() float64 {
-	if x != nil {
-		return x.Marks
-	}
-	return 0
-}
-
-func (x *Student) GetSubjects() []string {
-	if x != nil {
-		return x.Subjects
-	}
-	return nil
-}
-
-func (x *Student) GetIsPassed() bool {
-	if x != nil {
-		return x.IsPassed
-	}
-	return false
-}
-
-func (x *Student) GetVaultId() string {
-	if x != nil {
-		return x.VaultId
-	}
-	return ""
-}
-
 var File_schema_v1_vault_proto protoreflect.FileDescriptor
 
 const file_schema_v1_vault_proto_rawDesc = "" +
@@ -195,16 +93,7 @@ const file_schema_v1_vault_proto_rawDesc = "" +
 	"\x04name\x18\x01 \x01(\tB\x04\xe2A\x01\x05R\x04name\x12!\n" +
 	"\fdisplay_name\x18\x02 \x01(\tR\vdisplayName\x12A\n" +
 	"\vcreate_time\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampB\x04\xe2A\x01\x03R\n" +
-	"createTime\"\xf1\x01\n" +
-	"\aStudent\x121\n" +
-	"\x11enrollment_number\x18\x01 \x01(\tB\x04\xe2A\x01\x05R\x10enrollmentNumber\x12!\n" +
-	"\fstudent_name\x18\x02 \x01(\tR\vstudentName\x12\x10\n" +
-	"\x03age\x18\x03 \x01(\x05R\x03age\x12\x14\n" +
-	"\x05grade\x18\x04 \x01(\tR\x05grade\x12\x14\n" +
-	"\x05marks\x18\x05 \x01(\x01R\x05marks\x12\x1a\n" +
-	"\bsubjects\x18\x06 \x03(\tR\bsubjects\x12\x1b\n" +
-	"\tis_passed\x18\a \x01(\bR\bisPassed\x12\x19\n" +
-	"\bvault_id\x18\b \x01(\tR\avaultIdB7Z5github.com/abhi022002/Coremesh/gen/schema/v1;schemav1b\x06proto3"
+	"createTimeB6Z4github.com/abhi022002/Coremesh/pb/schema/v1;schemav1b\x06proto3"
 
 var (
 	file_schema_v1_vault_proto_rawDescOnce sync.Once
@@ -218,14 +107,13 @@ func file_schema_v1_vault_proto_rawDescGZIP() []byte {
 	return file_schema_v1_vault_proto_rawDescData
 }
 
-var file_schema_v1_vault_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_schema_v1_vault_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
 var file_schema_v1_vault_proto_goTypes = []any{
 	(*Vault)(nil),                 // 0: schema.v1.Vault
-	(*Student)(nil),               // 1: schema.v1.Student
-	(*timestamppb.Timestamp)(nil), // 2: google.protobuf.Timestamp
+	(*timestamppb.Timestamp)(nil), // 1: google.protobuf.Timestamp
 }
 var file_schema_v1_vault_proto_depIdxs = []int32{
-	2, // 0: schema.v1.Vault.create_time:type_name -> google.protobuf.Timestamp
+	1, // 0: schema.v1.Vault.create_time:type_name -> google.protobuf.Timestamp
 	1, // [1:1] is the sub-list for method output_type
 	1, // [1:1] is the sub-list for method input_type
 	1, // [1:1] is the sub-list for extension type_name
@@ -244,7 +132,7 @@ func file_schema_v1_vault_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_schema_v1_vault_proto_rawDesc), len(file_schema_v1_vault_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   2,
+			NumMessages:   1,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

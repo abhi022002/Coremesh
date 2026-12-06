@@ -19,26 +19,20 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SchemaService_CreateVault_FullMethodName   = "/schema.v1.SchemaService/CreateVault"
-	SchemaService_GetVault_FullMethodName      = "/schema.v1.SchemaService/GetVault"
-	SchemaService_DeleteVault_FullMethodName   = "/schema.v1.SchemaService/DeleteVault"
-	SchemaService_CreateStudent_FullMethodName = "/schema.v1.SchemaService/CreateStudent"
-	SchemaService_GetStudent_FullMethodName    = "/schema.v1.SchemaService/GetStudent"
-	SchemaService_DeleteStudent_FullMethodName = "/schema.v1.SchemaService/DeleteStudent"
+	SchemaService_CreateVault_FullMethodName = "/schema.v1.SchemaService/CreateVault"
+	SchemaService_GetVault_FullMethodName    = "/schema.v1.SchemaService/GetVault"
+	SchemaService_DeleteVault_FullMethodName = "/schema.v1.SchemaService/DeleteVault"
 )
 
 // SchemaServiceClient is the client API for SchemaService service.
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
+//
+// Service definition
 type SchemaServiceClient interface {
-	// rpc for the Vault
 	CreateVault(ctx context.Context, in *CreateVaultRequest, opts ...grpc.CallOption) (*CreateVaultResponse, error)
 	GetVault(ctx context.Context, in *GetVaultRequest, opts ...grpc.CallOption) (*GetVaultResponse, error)
 	DeleteVault(ctx context.Context, in *DeleteVaultRequest, opts ...grpc.CallOption) (*DeleteVaultResponse, error)
-	// rpc for the students
-	CreateStudent(ctx context.Context, in *CreateStudentRequest, opts ...grpc.CallOption) (*CreateStudentResponse, error)
-	GetStudent(ctx context.Context, in *GetStudentRequest, opts ...grpc.CallOption) (*GetStudentResponse, error)
-	DeleteStudent(ctx context.Context, in *DeleteStudentRequest, opts ...grpc.CallOption) (*DeleteStudentResponse, error)
 }
 
 type schemaServiceClient struct {
@@ -79,48 +73,15 @@ func (c *schemaServiceClient) DeleteVault(ctx context.Context, in *DeleteVaultRe
 	return out, nil
 }
 
-func (c *schemaServiceClient) CreateStudent(ctx context.Context, in *CreateStudentRequest, opts ...grpc.CallOption) (*CreateStudentResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(CreateStudentResponse)
-	err := c.cc.Invoke(ctx, SchemaService_CreateStudent_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *schemaServiceClient) GetStudent(ctx context.Context, in *GetStudentRequest, opts ...grpc.CallOption) (*GetStudentResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(GetStudentResponse)
-	err := c.cc.Invoke(ctx, SchemaService_GetStudent_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *schemaServiceClient) DeleteStudent(ctx context.Context, in *DeleteStudentRequest, opts ...grpc.CallOption) (*DeleteStudentResponse, error) {
-	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
-	out := new(DeleteStudentResponse)
-	err := c.cc.Invoke(ctx, SchemaService_DeleteStudent_FullMethodName, in, out, cOpts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 // SchemaServiceServer is the server API for SchemaService service.
 // All implementations must embed UnimplementedSchemaServiceServer
 // for forward compatibility.
+//
+// Service definition
 type SchemaServiceServer interface {
-	// rpc for the Vault
 	CreateVault(context.Context, *CreateVaultRequest) (*CreateVaultResponse, error)
 	GetVault(context.Context, *GetVaultRequest) (*GetVaultResponse, error)
 	DeleteVault(context.Context, *DeleteVaultRequest) (*DeleteVaultResponse, error)
-	// rpc for the students
-	CreateStudent(context.Context, *CreateStudentRequest) (*CreateStudentResponse, error)
-	GetStudent(context.Context, *GetStudentRequest) (*GetStudentResponse, error)
-	DeleteStudent(context.Context, *DeleteStudentRequest) (*DeleteStudentResponse, error)
 	mustEmbedUnimplementedSchemaServiceServer()
 }
 
@@ -139,15 +100,6 @@ func (UnimplementedSchemaServiceServer) GetVault(context.Context, *GetVaultReque
 }
 func (UnimplementedSchemaServiceServer) DeleteVault(context.Context, *DeleteVaultRequest) (*DeleteVaultResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method DeleteVault not implemented")
-}
-func (UnimplementedSchemaServiceServer) CreateStudent(context.Context, *CreateStudentRequest) (*CreateStudentResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method CreateStudent not implemented")
-}
-func (UnimplementedSchemaServiceServer) GetStudent(context.Context, *GetStudentRequest) (*GetStudentResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method GetStudent not implemented")
-}
-func (UnimplementedSchemaServiceServer) DeleteStudent(context.Context, *DeleteStudentRequest) (*DeleteStudentResponse, error) {
-	return nil, status.Error(codes.Unimplemented, "method DeleteStudent not implemented")
 }
 func (UnimplementedSchemaServiceServer) mustEmbedUnimplementedSchemaServiceServer() {}
 func (UnimplementedSchemaServiceServer) testEmbeddedByValue()                       {}
@@ -224,60 +176,6 @@ func _SchemaService_DeleteVault_Handler(srv interface{}, ctx context.Context, de
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SchemaService_CreateStudent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(CreateStudentRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SchemaServiceServer).CreateStudent(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SchemaService_CreateStudent_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SchemaServiceServer).CreateStudent(ctx, req.(*CreateStudentRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SchemaService_GetStudent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetStudentRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SchemaServiceServer).GetStudent(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SchemaService_GetStudent_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SchemaServiceServer).GetStudent(ctx, req.(*GetStudentRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _SchemaService_DeleteStudent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(DeleteStudentRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(SchemaServiceServer).DeleteStudent(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: SchemaService_DeleteStudent_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(SchemaServiceServer).DeleteStudent(ctx, req.(*DeleteStudentRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 // SchemaService_ServiceDesc is the grpc.ServiceDesc for SchemaService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -296,18 +194,6 @@ var SchemaService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DeleteVault",
 			Handler:    _SchemaService_DeleteVault_Handler,
-		},
-		{
-			MethodName: "CreateStudent",
-			Handler:    _SchemaService_CreateStudent_Handler,
-		},
-		{
-			MethodName: "GetStudent",
-			Handler:    _SchemaService_GetStudent_Handler,
-		},
-		{
-			MethodName: "DeleteStudent",
-			Handler:    _SchemaService_DeleteStudent_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
