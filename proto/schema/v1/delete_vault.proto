@@ -1,0 +1,26 @@
+syntax = "proto3";
+package schema.v1;
+option go_package = "github.com/abhi022002/Coremesh/gen/schema/v1;schemav1";
+
+//deletevault request
+message DeleteVaultRequest{
+ string vault_id=1;
+}
+//deletevault response
+message DeleteVaultResponse{
+ 
+}
+
+
+//deletestudent request
+message DeleteStudentRequest{
+    
+    string vault_id=1;
+    string enrollment_number=2;
+    
+}
+
+//delete studnet response
+message DeleteStudentResponse{
+    
+}

@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package schema.v1;
+
+option go_package = "github.com/abhi022002/Coremesh/gen/schema/v1;schemav1";
+
+import "schema/v1/create_vault.proto";
+import "schema/v1/get_vault.proto";
+import "schema/v1/delete_vault.proto";
+
+service SchemaService {
+
+    //rpc for the Vault
+    rpc CreateVault(CreateVaultRequest) returns (CreateVaultResponse);
+    rpc GetVault(GetVaultRequest) returns (GetVaultResponse);
+    rpc DeleteVault(DeleteVaultRequest) returns (DeleteVaultResponse);
+
+    //rpc for the students
+    rpc CreateStudent(CreateStudentRequest) returns (CreateStudentResponse);
+    rpc GetStudent(GetStudentRequest) returns (GetStudentResponse);
+    rpc DeleteStudent(DeleteStudentRequest) returns (DeleteStudentResponse);
+
+}
