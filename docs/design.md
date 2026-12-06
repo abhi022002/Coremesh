@@ -17,7 +17,7 @@
 ### vault contains unique name which can't be edited and , display_name which can be edited and Create_time which is the time stamp server assigns it when vault was created
 
 
-# Error
+# ERor
 
 ## For Create Vault 
 | Status code | Condition |
