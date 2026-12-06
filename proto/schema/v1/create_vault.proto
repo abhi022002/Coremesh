@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package schema.v1;
+
+option go_package = "github.com/abhi022002/Coremesh/gen/schema/v1;schemav1";
+
+import "schema/v1/vault.proto";
+
+// createvault request
+message CreateVaultRequest {
+    
+    string vault_id=1;
+    string display_name=2;
+}
+
+//createvault response
+message CreateVaultResponse{
+    Vault vault =1;
+}
+
+
+
+
+// createStudnet request
+message CreateStudentRequest{
+
+    string vault_id =1;
+
+    string enrollment_number = 2;
+    string student_name = 3;
+    int32 age = 4;
+    string grade = 5;
+    double marks = 6;
+    repeated string subjects = 7;
+    bool is_passed = 8;
+    
+}
+
+//createStudnet response
+message CreateStudentResponse{
+    Student student=1;
+}
