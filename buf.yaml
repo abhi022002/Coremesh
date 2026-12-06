@@ -2,8 +2,9 @@
 version: v2
 
 modules:
-  # Proto files live under proto/, so the package coremesh.<service>.v1
-  # maps to proto/coremesh/<service>/v1/.
+  # Proto files live under proto/, and each package matches its directory:
+  # package <service>.v1 lives in proto/<service>/v1/
+  # (for example, package schema.v1 lives in proto/schema/v1/).
   - path: proto
 
 deps:
