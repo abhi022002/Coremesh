@@ -2,9 +2,9 @@
 // versions:
 // - protoc-gen-go-grpc v1.6.2
 // - protoc             (unknown)
-// source: schema/v1/vault.proto
+// source: coremesh/v1/vault.proto
 
-package schemav1
+package coremeshv1
 
 import (
 	context "context"
@@ -19,9 +19,9 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	SchemaService_CreateVault_FullMethodName = "/schema.v1.SchemaService/CreateVault"
-	SchemaService_GetVault_FullMethodName    = "/schema.v1.SchemaService/GetVault"
-	SchemaService_DeleteVault_FullMethodName = "/schema.v1.SchemaService/DeleteVault"
+	SchemaService_CreateVault_FullMethodName = "/coremesh.v1.SchemaService/CreateVault"
+	SchemaService_GetVault_FullMethodName    = "/coremesh.v1.SchemaService/GetVault"
+	SchemaService_DeleteVault_FullMethodName = "/coremesh.v1.SchemaService/DeleteVault"
 )
 
 // SchemaServiceClient is the client API for SchemaService service.
@@ -180,7 +180,7 @@ func _SchemaService_DeleteVault_Handler(srv interface{}, ctx context.Context, de
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var SchemaService_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "schema.v1.SchemaService",
+	ServiceName: "coremesh.v1.SchemaService",
 	HandlerType: (*SchemaServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
@@ -197,5 +197,5 @@ var SchemaService_ServiceDesc = grpc.ServiceDesc{
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
-	Metadata: "schema/v1/vault.proto",
+	Metadata: "coremesh/v1/vault.proto",
 }
