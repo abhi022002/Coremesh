@@ -1,7 +1,7 @@
 # Identity
 
 ### Each vault has a unique resource name in the format vaults/{vault_id}.
-### Client can choose vault_id when calling CreateVault
+### server assigns vault_id when calling CreateVault
 ### The vault_id must be non-empty and unique
 ### The server validates the ID before creating the vault
 ### The resource name follows the format vaults/{vault_id}.
@@ -14,7 +14,7 @@
 | display_name | Editable |
 | Create_time | Output only |
 
-### vault contains unique name which can't be edited and , display_name which can be edited and Create_time which is the time stamp server assigns it when vault was created
+### vault contains unique name which can't be edited and , display_name  and also a table which can be edited and Create_time which is the time stamp server assigns it when vault was created
 
 
 # ERor

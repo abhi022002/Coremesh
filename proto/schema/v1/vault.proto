@@ -2,17 +2,62 @@ syntax = "proto3";
 
 package schema.v1;
 
-import "google/api/field_behavior.proto";
+//import "google/api/field_behavior.proto";
 import "google/protobuf/timestamp.proto";
 
 option go_package = "github.com/abhi022002/Coremesh/pb/schema/v1;schemav1";
 
+//creating column which helps to create table
+message Column {
+  string name = 1;
+  string data_type = 2;
+}
 // Vault resource
 message Vault {
-    
-  string name = 1 [(google.api.field_behavior) = IMMUTABLE];
+  string vault_id = 1;
+  string name = 2;
+  string display_name = 3;
+  google.protobuf.Timestamp create_time = 4;
+  string table = 5;
+  repeated Column columns = 6;
+}
 
-  string display_name = 2;
+// Create Vault
+message CreateVaultRequest {
+  string name = 1;
+  string table = 2;
+  repeated Column columns = 3;
+}
+message CreateVaultResponse {
+  string vault_id = 1;
+}
 
-  google.protobuf.Timestamp create_time = 3 [(google.api.field_behavior) = OUTPUT_ONLY];
+// Get Vault
+message GetVaultRequest {
+  string vault_id = 1;
+}
+
+message GetVaultResponse {
+  string vault_id = 1;
+  string name = 2;
+  string display_name = 3;
+  google.protobuf.Timestamp create_time = 4;
+  string table = 5;
+  repeated Column columns = 6;
+}
+
+// Delete Vault
+message DeleteVaultRequest {
+  string vault_id = 1;
+}
+
+message DeleteVaultResponse {
+  string vault_id = 1;
+}
+
+// Service definition
+service SchemaService {
+  rpc CreateVault(CreateVaultRequest) returns (CreateVaultResponse);
+  rpc GetVault(GetVaultRequest) returns (GetVaultResponse);
+  rpc DeleteVault(DeleteVaultRequest) returns (DeleteVaultResponse);
 }

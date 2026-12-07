@@ -2,7 +2,7 @@
 // versions:
 // - protoc-gen-go-grpc v1.6.2
 // - protoc             (unknown)
-// source: schema/v1/schema_service.proto
+// source: schema/v1/vault.proto
 
 package schemav1
 
@@ -197,5 +197,5 @@ var SchemaService_ServiceDesc = grpc.ServiceDesc{
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
-	Metadata: "schema/v1/schema_service.proto",
+	Metadata: "schema/v1/vault.proto",
 }

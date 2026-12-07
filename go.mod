@@ -3,7 +3,6 @@ module github.com/abhi022002/Coremesh
 go 1.26.0
 
 require (
-	google.golang.org/genproto/googleapis/api v0.0.0-20261202194610-22e8acf14972
 	google.golang.org/grpc v1.85.0
 	google.golang.org/protobuf v1.36.12
 )
