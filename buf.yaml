@@ -6,6 +6,12 @@ modules:
   # package coremesh.v1 lives in proto/coremesh/v1/.
   - path: proto
 
+deps:
+  # The following are the dependencies for the coremesh.proto files.
+  - buf.build/googleapis/googleapis
+  
+
+
 lint:
   use:
     - STANDARD
