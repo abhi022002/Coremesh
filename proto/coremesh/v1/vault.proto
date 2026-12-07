@@ -5,7 +5,7 @@ package coremesh.v1;
 //import "google/api/field_behavior.proto";
 import "google/protobuf/timestamp.proto";
 
-option go_package = "github.com/abhi022002/Coremesh/gen/coremesh/v1;coremeshv1";
+option go_package = "github.com/abhi022002/Coremesh/proto/gen/coremesh/v1;coremeshv1";
 
 //creating column which helps to create table
 message Column {
