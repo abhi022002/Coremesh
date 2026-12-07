@@ -429,7 +429,7 @@ const file_coremesh_v1_vault_proto_rawDesc = "" +
 	"\rSchemaService\x12P\n" +
 	"\vCreateVault\x12\x1f.coremesh.v1.CreateVaultRequest\x1a .coremesh.v1.CreateVaultResponse\x12G\n" +
 	"\bGetVault\x12\x1c.coremesh.v1.GetVaultRequest\x1a\x1d.coremesh.v1.GetVaultResponse\x12P\n" +
-	"\vDeleteVault\x12\x1f.coremesh.v1.DeleteVaultRequest\x1a .coremesh.v1.DeleteVaultResponseB;Z9github.com/abhi022002/Coremesh/gen/coremesh/v1;coremeshv1b\x06proto3"
+	"\vDeleteVault\x12\x1f.coremesh.v1.DeleteVaultRequest\x1a .coremesh.v1.DeleteVaultResponseBAZ?github.com/abhi022002/Coremesh/proto/gen/coremesh/v1;coremeshv1b\x06proto3"
 
 var (
 	file_coremesh_v1_vault_proto_rawDescOnce sync.Once
