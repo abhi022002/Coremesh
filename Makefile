@@ -1,5 +1,4 @@
-
-.PHONY: lint gen
+.PHONY: lint gen run test test_race
 
 lint:
 	buf format -d --exit-code
@@ -8,11 +7,12 @@ lint:
 gen:
 	buf generate
 	go mod tidy
+
 run:
 	go run ./cmd/coremesh
-	
+
 test:
-	go test ./... -v	
+	go test ./... -v
+
 test_race:
 	go test -race ./... -v
-.PHONY: lint gen
