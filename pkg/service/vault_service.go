@@ -49,3 +49,37 @@ func (s *VaultService) DeleteVault(
 		VaultId: req.GetVaultId(),
 	}, nil
 }
+
+// UpdateVault updates an existing vault.
+func (s *VaultService) UpdateVault(
+	ctx context.Context,
+	req *coremeshv1.UpdateVaultRequest,
+) (*coremeshv1.UpdateVaultResponse, error) {
+
+	return &coremeshv1.UpdateVaultResponse{
+		Vault: &coremeshv1.GetVaultResponse{
+			VaultId:     req.GetVaultId(),
+			DisplayName: req.GetDisplayName(),
+		},
+	}, nil
+}
+
+// create list vaults
+func (s *VaultService) ListVaults(
+	ctx context.Context,
+	req *coremeshv1.ListVaultsRequest,
+) (*coremeshv1.ListVaultsResponse, error) {
+
+	return &coremeshv1.ListVaultsResponse{
+		Vaults: []*coremeshv1.GetVaultResponse{
+			{
+				VaultId: "vault-1",
+				Name:    "Vault 1",
+			},
+			{
+				VaultId: "vault-2",
+				Name:    "Vault 2",
+			},
+		},
+	}, nil
+}
