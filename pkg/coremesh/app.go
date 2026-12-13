@@ -4,9 +4,11 @@ import (
 	"context"
 	"fmt"
 	"log"
+	"net/http"
 	"os"
 	"os/signal"
 	"syscall"
+	"time"
 
 	"github.com/abhi022002/Coremesh/pkg/config"
 )
@@ -57,13 +59,21 @@ func (a *App) Run() error {
 
 	go func() {
 		log.Printf("Coremesh HTTP server listening on :%s", a.httpPort)
-		a.httpServer.Start()
+		if err := a.httpServer.Start(); err != nil && err != http.ErrServerClosed {
+			serverErr <- fmt.Errorf("HTTP server error: %v", err)
+		}
 	}()
 
 	select {
 	case <-ctx.Done():
 		log.Println("Shutting down servers...")
-		a.httpServer.Stop(context.Background())
+		shutdownCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
+
+		if err := a.httpServer.Stop(shutdownCtx); err != nil {
+			log.Printf("HTTP shutdown error: %v", err)
+		}
+
 		a.grpcServer.Stop()
 		return nil
 

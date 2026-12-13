@@ -60,6 +60,8 @@ func (s *VaultService) UpdateVault(
 		Vault: &coremeshv1.GetVaultResponse{
 			VaultId:     req.GetVaultId(),
 			DisplayName: req.GetDisplayName(),
+			Table:       req.GetTable(),
+			Columns:     req.GetColumns(),
 		},
 	}, nil
 }

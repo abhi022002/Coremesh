@@ -3,7 +3,6 @@ syntax = "proto3";
 package coremesh.v1;
 
 import "google/api/annotations.proto";
-import "google/protobuf/field_mask.proto";
 //import "google/api/field_behavior.proto";
 import "google/protobuf/timestamp.proto";
 
@@ -51,19 +50,18 @@ message DeleteVaultResponse {
 // List Vaults
 message ListVaultsRequest {
   int32 page_size = 1;
-  string page_token = 2;
 }
 
 message ListVaultsResponse {
   repeated GetVaultResponse vaults = 1;
-  string next_page_token = 2;
 }
 
-//update vaulthttps://github.com/abhi022002
+//update vault
 message UpdateVaultRequest {
   string vault_id = 1;
   string display_name = 2;
-  google.protobuf.FieldMask update_mask = 3;
+  string table = 3;
+  repeated Column columns = 4;
 }
 
 message UpdateVaultResponse {

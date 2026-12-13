@@ -10,7 +10,6 @@ import (
 	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
-	fieldmaskpb "google.golang.org/protobuf/types/known/fieldmaskpb"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
 	sync "sync"
@@ -404,7 +403,6 @@ func (x *DeleteVaultResponse) GetVaultId() string {
 type ListVaultsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	PageSize      int32                  `protobuf:"varint,1,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	PageToken     string                 `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -446,17 +444,9 @@ func (x *ListVaultsRequest) GetPageSize() int32 {
 	return 0
 }
 
-func (x *ListVaultsRequest) GetPageToken() string {
-	if x != nil {
-		return x.PageToken
-	}
-	return ""
-}
-
 type ListVaultsResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Vaults        []*GetVaultResponse    `protobuf:"bytes,1,rep,name=vaults,proto3" json:"vaults,omitempty"`
-	NextPageToken string                 `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -498,19 +488,13 @@ func (x *ListVaultsResponse) GetVaults() []*GetVaultResponse {
 	return nil
 }
 
-func (x *ListVaultsResponse) GetNextPageToken() string {
-	if x != nil {
-		return x.NextPageToken
-	}
-	return ""
-}
-
-// update vaulthttps://github.com/abhi022002
+// update vault
 type UpdateVaultRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	VaultId       string                 `protobuf:"bytes,1,opt,name=vault_id,json=vaultId,proto3" json:"vault_id,omitempty"`
 	DisplayName   string                 `protobuf:"bytes,2,opt,name=display_name,json=displayName,proto3" json:"display_name,omitempty"`
-	UpdateMask    *fieldmaskpb.FieldMask `protobuf:"bytes,3,opt,name=update_mask,json=updateMask,proto3" json:"update_mask,omitempty"`
+	Table         string                 `protobuf:"bytes,3,opt,name=table,proto3" json:"table,omitempty"`
+	Columns       []*Column              `protobuf:"bytes,4,rep,name=columns,proto3" json:"columns,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -559,9 +543,16 @@ func (x *UpdateVaultRequest) GetDisplayName() string {
 	return ""
 }
 
-func (x *UpdateVaultRequest) GetUpdateMask() *fieldmaskpb.FieldMask {
+func (x *UpdateVaultRequest) GetTable() string {
 	if x != nil {
-		return x.UpdateMask
+		return x.Table
+	}
+	return ""
+}
+
+func (x *UpdateVaultRequest) GetColumns() []*Column {
+	if x != nil {
+		return x.Columns
 	}
 	return nil
 }
@@ -614,7 +605,7 @@ var File_coremesh_v1_vault_proto protoreflect.FileDescriptor
 
 const file_coremesh_v1_vault_proto_rawDesc = "" +
 	"\n" +
-	"\x17coremesh/v1/vault.proto\x12\vcoremesh.v1\x1a\x1cgoogle/api/annotations.proto\x1a google/protobuf/field_mask.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"9\n" +
+	"\x17coremesh/v1/vault.proto\x12\vcoremesh.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"9\n" +
 	"\x06Column\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x1b\n" +
 	"\tdata_type\x18\x02 \x01(\tR\bdataType\"m\n" +
@@ -637,19 +628,16 @@ const file_coremesh_v1_vault_proto_rawDesc = "" +
 	"\x12DeleteVaultRequest\x12\x19\n" +
 	"\bvault_id\x18\x01 \x01(\tR\avaultId\"0\n" +
 	"\x13DeleteVaultResponse\x12\x19\n" +
-	"\bvault_id\x18\x01 \x01(\tR\avaultId\"O\n" +
+	"\bvault_id\x18\x01 \x01(\tR\avaultId\"0\n" +
 	"\x11ListVaultsRequest\x12\x1b\n" +
-	"\tpage_size\x18\x01 \x01(\x05R\bpageSize\x12\x1d\n" +
-	"\n" +
-	"page_token\x18\x02 \x01(\tR\tpageToken\"s\n" +
+	"\tpage_size\x18\x01 \x01(\x05R\bpageSize\"K\n" +
 	"\x12ListVaultsResponse\x125\n" +
-	"\x06vaults\x18\x01 \x03(\v2\x1d.coremesh.v1.GetVaultResponseR\x06vaults\x12&\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\x8f\x01\n" +
+	"\x06vaults\x18\x01 \x03(\v2\x1d.coremesh.v1.GetVaultResponseR\x06vaults\"\x97\x01\n" +
 	"\x12UpdateVaultRequest\x12\x19\n" +
 	"\bvault_id\x18\x01 \x01(\tR\avaultId\x12!\n" +
-	"\fdisplay_name\x18\x02 \x01(\tR\vdisplayName\x12;\n" +
-	"\vupdate_mask\x18\x03 \x01(\v2\x1a.google.protobuf.FieldMaskR\n" +
-	"updateMask\"J\n" +
+	"\fdisplay_name\x18\x02 \x01(\tR\vdisplayName\x12\x14\n" +
+	"\x05table\x18\x03 \x01(\tR\x05table\x12-\n" +
+	"\acolumns\x18\x04 \x03(\v2\x13.coremesh.v1.ColumnR\acolumns\"J\n" +
 	"\x13UpdateVaultResponse\x123\n" +
 	"\x05vault\x18\x01 \x01(\v2\x1d.coremesh.v1.GetVaultResponseR\x05vault2\xa8\x04\n" +
 	"\rSchemaService\x12g\n" +
@@ -688,14 +676,13 @@ var file_coremesh_v1_vault_proto_goTypes = []any{
 	(*UpdateVaultRequest)(nil),    // 9: coremesh.v1.UpdateVaultRequest
 	(*UpdateVaultResponse)(nil),   // 10: coremesh.v1.UpdateVaultResponse
 	(*timestamppb.Timestamp)(nil), // 11: google.protobuf.Timestamp
-	(*fieldmaskpb.FieldMask)(nil), // 12: google.protobuf.FieldMask
 }
 var file_coremesh_v1_vault_proto_depIdxs = []int32{
 	0,  // 0: coremesh.v1.CreateVaultRequest.columns:type_name -> coremesh.v1.Column
 	11, // 1: coremesh.v1.GetVaultResponse.create_time:type_name -> google.protobuf.Timestamp
 	0,  // 2: coremesh.v1.GetVaultResponse.columns:type_name -> coremesh.v1.Column
 	4,  // 3: coremesh.v1.ListVaultsResponse.vaults:type_name -> coremesh.v1.GetVaultResponse
-	12, // 4: coremesh.v1.UpdateVaultRequest.update_mask:type_name -> google.protobuf.FieldMask
+	0,  // 4: coremesh.v1.UpdateVaultRequest.columns:type_name -> coremesh.v1.Column
 	4,  // 5: coremesh.v1.UpdateVaultResponse.vault:type_name -> coremesh.v1.GetVaultResponse
 	1,  // 6: coremesh.v1.SchemaService.CreateVault:input_type -> coremesh.v1.CreateVaultRequest
 	3,  // 7: coremesh.v1.SchemaService.GetVault:input_type -> coremesh.v1.GetVaultRequest

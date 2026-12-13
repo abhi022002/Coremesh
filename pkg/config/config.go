@@ -27,7 +27,7 @@ func Load() (*Config, error) {
 	v := viper.New()
 
 	// YAML configuration file
-	v.SetConfigFile("config/values.yaml")
+	v.SetConfigFile("pkg/config/values.yaml")
 
 	// Default values
 	v.SetDefault("server.http.port", 8080)
