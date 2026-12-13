@@ -7,8 +7,10 @@
 package coremeshv1
 
 import (
+	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	fieldmaskpb "google.golang.org/protobuf/types/known/fieldmaskpb"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
 	sync "sync"
@@ -398,11 +400,221 @@ func (x *DeleteVaultResponse) GetVaultId() string {
 	return ""
 }
 
+// List Vaults
+type ListVaultsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	PageSize      int32                  `protobuf:"varint,1,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	PageToken     string                 `protobuf:"bytes,2,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListVaultsRequest) Reset() {
+	*x = ListVaultsRequest{}
+	mi := &file_coremesh_v1_vault_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListVaultsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListVaultsRequest) ProtoMessage() {}
+
+func (x *ListVaultsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_coremesh_v1_vault_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListVaultsRequest.ProtoReflect.Descriptor instead.
+func (*ListVaultsRequest) Descriptor() ([]byte, []int) {
+	return file_coremesh_v1_vault_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *ListVaultsRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListVaultsRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
+type ListVaultsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Vaults        []*GetVaultResponse    `protobuf:"bytes,1,rep,name=vaults,proto3" json:"vaults,omitempty"`
+	NextPageToken string                 `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListVaultsResponse) Reset() {
+	*x = ListVaultsResponse{}
+	mi := &file_coremesh_v1_vault_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListVaultsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListVaultsResponse) ProtoMessage() {}
+
+func (x *ListVaultsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_coremesh_v1_vault_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListVaultsResponse.ProtoReflect.Descriptor instead.
+func (*ListVaultsResponse) Descriptor() ([]byte, []int) {
+	return file_coremesh_v1_vault_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *ListVaultsResponse) GetVaults() []*GetVaultResponse {
+	if x != nil {
+		return x.Vaults
+	}
+	return nil
+}
+
+func (x *ListVaultsResponse) GetNextPageToken() string {
+	if x != nil {
+		return x.NextPageToken
+	}
+	return ""
+}
+
+// update vaulthttps://github.com/abhi022002
+type UpdateVaultRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	VaultId       string                 `protobuf:"bytes,1,opt,name=vault_id,json=vaultId,proto3" json:"vault_id,omitempty"`
+	DisplayName   string                 `protobuf:"bytes,2,opt,name=display_name,json=displayName,proto3" json:"display_name,omitempty"`
+	UpdateMask    *fieldmaskpb.FieldMask `protobuf:"bytes,3,opt,name=update_mask,json=updateMask,proto3" json:"update_mask,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateVaultRequest) Reset() {
+	*x = UpdateVaultRequest{}
+	mi := &file_coremesh_v1_vault_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateVaultRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateVaultRequest) ProtoMessage() {}
+
+func (x *UpdateVaultRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_coremesh_v1_vault_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateVaultRequest.ProtoReflect.Descriptor instead.
+func (*UpdateVaultRequest) Descriptor() ([]byte, []int) {
+	return file_coremesh_v1_vault_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *UpdateVaultRequest) GetVaultId() string {
+	if x != nil {
+		return x.VaultId
+	}
+	return ""
+}
+
+func (x *UpdateVaultRequest) GetDisplayName() string {
+	if x != nil {
+		return x.DisplayName
+	}
+	return ""
+}
+
+func (x *UpdateVaultRequest) GetUpdateMask() *fieldmaskpb.FieldMask {
+	if x != nil {
+		return x.UpdateMask
+	}
+	return nil
+}
+
+type UpdateVaultResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Vault         *GetVaultResponse      `protobuf:"bytes,1,opt,name=vault,proto3" json:"vault,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateVaultResponse) Reset() {
+	*x = UpdateVaultResponse{}
+	mi := &file_coremesh_v1_vault_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateVaultResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateVaultResponse) ProtoMessage() {}
+
+func (x *UpdateVaultResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_coremesh_v1_vault_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateVaultResponse.ProtoReflect.Descriptor instead.
+func (*UpdateVaultResponse) Descriptor() ([]byte, []int) {
+	return file_coremesh_v1_vault_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *UpdateVaultResponse) GetVault() *GetVaultResponse {
+	if x != nil {
+		return x.Vault
+	}
+	return nil
+}
+
 var File_coremesh_v1_vault_proto protoreflect.FileDescriptor
 
 const file_coremesh_v1_vault_proto_rawDesc = "" +
 	"\n" +
-	"\x17coremesh/v1/vault.proto\x12\vcoremesh.v1\x1a\x1fgoogle/protobuf/timestamp.proto\"9\n" +
+	"\x17coremesh/v1/vault.proto\x12\vcoremesh.v1\x1a\x1cgoogle/api/annotations.proto\x1a google/protobuf/field_mask.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"9\n" +
 	"\x06Column\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12\x1b\n" +
 	"\tdata_type\x18\x02 \x01(\tR\bdataType\"m\n" +
@@ -425,11 +637,30 @@ const file_coremesh_v1_vault_proto_rawDesc = "" +
 	"\x12DeleteVaultRequest\x12\x19\n" +
 	"\bvault_id\x18\x01 \x01(\tR\avaultId\"0\n" +
 	"\x13DeleteVaultResponse\x12\x19\n" +
-	"\bvault_id\x18\x01 \x01(\tR\avaultId2\xfc\x01\n" +
-	"\rSchemaService\x12P\n" +
-	"\vCreateVault\x12\x1f.coremesh.v1.CreateVaultRequest\x1a .coremesh.v1.CreateVaultResponse\x12G\n" +
-	"\bGetVault\x12\x1c.coremesh.v1.GetVaultRequest\x1a\x1d.coremesh.v1.GetVaultResponse\x12P\n" +
-	"\vDeleteVault\x12\x1f.coremesh.v1.DeleteVaultRequest\x1a .coremesh.v1.DeleteVaultResponseBAZ?github.com/abhi022002/Coremesh/proto/gen/coremesh/v1;coremeshv1b\x06proto3"
+	"\bvault_id\x18\x01 \x01(\tR\avaultId\"O\n" +
+	"\x11ListVaultsRequest\x12\x1b\n" +
+	"\tpage_size\x18\x01 \x01(\x05R\bpageSize\x12\x1d\n" +
+	"\n" +
+	"page_token\x18\x02 \x01(\tR\tpageToken\"s\n" +
+	"\x12ListVaultsResponse\x125\n" +
+	"\x06vaults\x18\x01 \x03(\v2\x1d.coremesh.v1.GetVaultResponseR\x06vaults\x12&\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"\x8f\x01\n" +
+	"\x12UpdateVaultRequest\x12\x19\n" +
+	"\bvault_id\x18\x01 \x01(\tR\avaultId\x12!\n" +
+	"\fdisplay_name\x18\x02 \x01(\tR\vdisplayName\x12;\n" +
+	"\vupdate_mask\x18\x03 \x01(\v2\x1a.google.protobuf.FieldMaskR\n" +
+	"updateMask\"J\n" +
+	"\x13UpdateVaultResponse\x123\n" +
+	"\x05vault\x18\x01 \x01(\v2\x1d.coremesh.v1.GetVaultResponseR\x05vault2\xa8\x04\n" +
+	"\rSchemaService\x12g\n" +
+	"\vCreateVault\x12\x1f.coremesh.v1.CreateVaultRequest\x1a .coremesh.v1.CreateVaultResponse\"\x15\x82\xd3\xe4\x93\x02\x0f:\x01*\"\n" +
+	"/v1/vaults\x12f\n" +
+	"\bGetVault\x12\x1c.coremesh.v1.GetVaultRequest\x1a\x1d.coremesh.v1.GetVaultResponse\"\x1d\x82\xd3\xe4\x93\x02\x17\x12\x15/v1/vaults/{vault_id}\x12o\n" +
+	"\vDeleteVault\x12\x1f.coremesh.v1.DeleteVaultRequest\x1a .coremesh.v1.DeleteVaultResponse\"\x1d\x82\xd3\xe4\x93\x02\x17*\x15/v1/vaults/{vault_id}\x12r\n" +
+	"\vUpdateVault\x12\x1f.coremesh.v1.UpdateVaultRequest\x1a .coremesh.v1.UpdateVaultResponse\" \x82\xd3\xe4\x93\x02\x1a:\x01*2\x15/v1/vaults/{vault_id}\x12a\n" +
+	"\n" +
+	"ListVaults\x12\x1e.coremesh.v1.ListVaultsRequest\x1a\x1f.coremesh.v1.ListVaultsResponse\"\x12\x82\xd3\xe4\x93\x02\f\x12\n" +
+	"/v1/vaultsBAZ?github.com/abhi022002/Coremesh/proto/gen/coremesh/v1;coremeshv1b\x06proto3"
 
 var (
 	file_coremesh_v1_vault_proto_rawDescOnce sync.Once
@@ -443,7 +674,7 @@ func file_coremesh_v1_vault_proto_rawDescGZIP() []byte {
 	return file_coremesh_v1_vault_proto_rawDescData
 }
 
-var file_coremesh_v1_vault_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
+var file_coremesh_v1_vault_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
 var file_coremesh_v1_vault_proto_goTypes = []any{
 	(*Column)(nil),                // 0: coremesh.v1.Column
 	(*CreateVaultRequest)(nil),    // 1: coremesh.v1.CreateVaultRequest
@@ -452,23 +683,35 @@ var file_coremesh_v1_vault_proto_goTypes = []any{
 	(*GetVaultResponse)(nil),      // 4: coremesh.v1.GetVaultResponse
 	(*DeleteVaultRequest)(nil),    // 5: coremesh.v1.DeleteVaultRequest
 	(*DeleteVaultResponse)(nil),   // 6: coremesh.v1.DeleteVaultResponse
-	(*timestamppb.Timestamp)(nil), // 7: google.protobuf.Timestamp
+	(*ListVaultsRequest)(nil),     // 7: coremesh.v1.ListVaultsRequest
+	(*ListVaultsResponse)(nil),    // 8: coremesh.v1.ListVaultsResponse
+	(*UpdateVaultRequest)(nil),    // 9: coremesh.v1.UpdateVaultRequest
+	(*UpdateVaultResponse)(nil),   // 10: coremesh.v1.UpdateVaultResponse
+	(*timestamppb.Timestamp)(nil), // 11: google.protobuf.Timestamp
+	(*fieldmaskpb.FieldMask)(nil), // 12: google.protobuf.FieldMask
 }
 var file_coremesh_v1_vault_proto_depIdxs = []int32{
-	0, // 0: coremesh.v1.CreateVaultRequest.columns:type_name -> coremesh.v1.Column
-	7, // 1: coremesh.v1.GetVaultResponse.create_time:type_name -> google.protobuf.Timestamp
-	0, // 2: coremesh.v1.GetVaultResponse.columns:type_name -> coremesh.v1.Column
-	1, // 3: coremesh.v1.SchemaService.CreateVault:input_type -> coremesh.v1.CreateVaultRequest
-	3, // 4: coremesh.v1.SchemaService.GetVault:input_type -> coremesh.v1.GetVaultRequest
-	5, // 5: coremesh.v1.SchemaService.DeleteVault:input_type -> coremesh.v1.DeleteVaultRequest
-	2, // 6: coremesh.v1.SchemaService.CreateVault:output_type -> coremesh.v1.CreateVaultResponse
-	4, // 7: coremesh.v1.SchemaService.GetVault:output_type -> coremesh.v1.GetVaultResponse
-	6, // 8: coremesh.v1.SchemaService.DeleteVault:output_type -> coremesh.v1.DeleteVaultResponse
-	6, // [6:9] is the sub-list for method output_type
-	3, // [3:6] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	0,  // 0: coremesh.v1.CreateVaultRequest.columns:type_name -> coremesh.v1.Column
+	11, // 1: coremesh.v1.GetVaultResponse.create_time:type_name -> google.protobuf.Timestamp
+	0,  // 2: coremesh.v1.GetVaultResponse.columns:type_name -> coremesh.v1.Column
+	4,  // 3: coremesh.v1.ListVaultsResponse.vaults:type_name -> coremesh.v1.GetVaultResponse
+	12, // 4: coremesh.v1.UpdateVaultRequest.update_mask:type_name -> google.protobuf.FieldMask
+	4,  // 5: coremesh.v1.UpdateVaultResponse.vault:type_name -> coremesh.v1.GetVaultResponse
+	1,  // 6: coremesh.v1.SchemaService.CreateVault:input_type -> coremesh.v1.CreateVaultRequest
+	3,  // 7: coremesh.v1.SchemaService.GetVault:input_type -> coremesh.v1.GetVaultRequest
+	5,  // 8: coremesh.v1.SchemaService.DeleteVault:input_type -> coremesh.v1.DeleteVaultRequest
+	9,  // 9: coremesh.v1.SchemaService.UpdateVault:input_type -> coremesh.v1.UpdateVaultRequest
+	7,  // 10: coremesh.v1.SchemaService.ListVaults:input_type -> coremesh.v1.ListVaultsRequest
+	2,  // 11: coremesh.v1.SchemaService.CreateVault:output_type -> coremesh.v1.CreateVaultResponse
+	4,  // 12: coremesh.v1.SchemaService.GetVault:output_type -> coremesh.v1.GetVaultResponse
+	6,  // 13: coremesh.v1.SchemaService.DeleteVault:output_type -> coremesh.v1.DeleteVaultResponse
+	10, // 14: coremesh.v1.SchemaService.UpdateVault:output_type -> coremesh.v1.UpdateVaultResponse
+	8,  // 15: coremesh.v1.SchemaService.ListVaults:output_type -> coremesh.v1.ListVaultsResponse
+	11, // [11:16] is the sub-list for method output_type
+	6,  // [6:11] is the sub-list for method input_type
+	6,  // [6:6] is the sub-list for extension type_name
+	6,  // [6:6] is the sub-list for extension extendee
+	0,  // [0:6] is the sub-list for field type_name
 }
 
 func init() { file_coremesh_v1_vault_proto_init() }
@@ -482,7 +725,7 @@ func file_coremesh_v1_vault_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_coremesh_v1_vault_proto_rawDesc), len(file_coremesh_v1_vault_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   7,
+			NumMessages:   11,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
