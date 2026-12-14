@@ -52,5 +52,39 @@ var _ = Describe("VaultService", func() {
 
 		Expect(err).To(BeNil())
 		Expect(resp.VaultId).To(Equal("test-id"))
+
+	})
+	It("should update a vault's display name, table and columns", func() {
+		columns := []*coremeshv1.Column{
+			{Name: "name", DataType: "string"},
+			{Name: "age", DataType: "int32"},
+			{Name: "email", DataType: "string"},
+		}
+
+		resp, err := vaultService.UpdateVault(
+			context.Background(),
+			&coremeshv1.UpdateVaultRequest{
+				VaultId:     "vault-1",
+				DisplayName: "Updated Vault",
+				Table:       "students",
+				Columns:     columns,
+			},
+		)
+
+		Expect(err).NotTo(HaveOccurred())
+		Expect(resp.GetVault().GetVaultId()).To(Equal("vault-1"))
+		Expect(resp.GetVault().GetDisplayName()).To(Equal("Updated Vault"))
+		Expect(resp.GetVault().GetTable()).To(Equal("students"))
+		Expect(resp.GetVault().GetColumns()).To(Equal(columns))
+	})
+
+	It("should list all vaults", func() {
+		resp, err := vaultService.ListVaults(
+			context.Background(),
+			&coremeshv1.ListVaultsRequest{},
+		)
+
+		Expect(err).NotTo(HaveOccurred())
+		Expect(resp.GetVaults()).To(HaveLen(2))
 	})
 })

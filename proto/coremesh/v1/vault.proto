@@ -2,6 +2,7 @@ syntax = "proto3";
 
 package coremesh.v1;
 
+import "google/api/annotations.proto";
 //import "google/api/field_behavior.proto";
 import "google/protobuf/timestamp.proto";
 
@@ -46,9 +47,48 @@ message DeleteVaultResponse {
   string vault_id = 1;
 }
 
+// List Vaults
+message ListVaultsRequest {
+  int32 page_size = 1;
+}
+
+message ListVaultsResponse {
+  repeated GetVaultResponse vaults = 1;
+}
+
+//update vault
+message UpdateVaultRequest {
+  string vault_id = 1;
+  string display_name = 2;
+  string table = 3;
+  repeated Column columns = 4;
+}
+
+message UpdateVaultResponse {
+  GetVaultResponse vault = 1;
+}
 // Service definition
 service SchemaService {
-  rpc CreateVault(CreateVaultRequest) returns (CreateVaultResponse);
-  rpc GetVault(GetVaultRequest) returns (GetVaultResponse);
-  rpc DeleteVault(DeleteVaultRequest) returns (DeleteVaultResponse);
+  rpc CreateVault(CreateVaultRequest) returns (CreateVaultResponse) {
+    option (google.api.http) = {
+      post: "/v1/vaults"
+      body: "*"
+    };
+  }
+  rpc GetVault(GetVaultRequest) returns (GetVaultResponse) {
+    option (google.api.http) = {get: "/v1/vaults/{vault_id}"};
+  }
+  rpc DeleteVault(DeleteVaultRequest) returns (DeleteVaultResponse) {
+    option (google.api.http) = {delete: "/v1/vaults/{vault_id}"};
+  }
+
+  rpc UpdateVault(UpdateVaultRequest) returns (UpdateVaultResponse) {
+    option (google.api.http) = {
+      patch: "/v1/vaults/{vault_id}"
+      body: "*"
+    };
+  }
+  rpc ListVaults(ListVaultsRequest) returns (ListVaultsResponse) {
+    option (google.api.http) = {get: "/v1/vaults"};
+  }
 }

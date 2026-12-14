@@ -1,0 +1,48 @@
+package coremesh
+
+import (
+	"context"
+	"net/http"
+
+	coremeshv1 "github.com/abhi022002/Coremesh/proto/gen/coremesh/v1"
+	"github.com/grpc-ecosystem/grpc-gateway/v2/runtime"
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/credentials/insecure"
+)
+
+type HTTPServer struct {
+	server *http.Server
+}
+
+func NewHTTPServer(address string, grpcAddress string) (*HTTPServer, error) {
+	mux := runtime.NewServeMux()
+
+	err := coremeshv1.RegisterSchemaServiceHandlerFromEndpoint(
+		context.Background(),
+		mux,
+		grpcAddress,
+		[]grpc.DialOption{
+			grpc.WithTransportCredentials(insecure.NewCredentials()),
+		},
+	)
+	if err != nil {
+		return nil, err
+	}
+
+	srv := &http.Server{
+		Addr:    address,
+		Handler: mux,
+	}
+
+	return &HTTPServer{
+		server: srv,
+	}, nil
+}
+
+func (s *HTTPServer) Start() error {
+	return s.server.ListenAndServe()
+}
+
+func (s *HTTPServer) Stop(ctx context.Context) error {
+	return s.server.Shutdown(ctx)
+}

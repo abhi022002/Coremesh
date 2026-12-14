@@ -1,3 +1,4 @@
+
 version: v2
 
 plugins:
@@ -7,6 +8,11 @@ plugins:
       - paths=source_relative
 
   - remote: buf.build/grpc/go
+    out: proto/gen
+    opt:
+      - paths=source_relative
+
+  - remote: buf.build/grpc-ecosystem/gateway
     out: proto/gen
     opt:
       - paths=source_relative
