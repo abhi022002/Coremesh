@@ -1,13 +1,25 @@
 package config
 
 import (
+	"bytes"
+	"embed"
 	"strings"
 
 	"github.com/spf13/viper"
 )
 
+//go:embed values.yaml
+var valuesYAML embed.FS
+
 type Config struct {
-	Server ServerConfig
+	Server    ServerConfig
+	Aerospike AerospikeConfig
+}
+
+type AerospikeConfig struct {
+	Host      string
+	Port      int
+	Namespace string
 }
 
 type ServerConfig struct {
@@ -27,7 +39,15 @@ func Load() (*Config, error) {
 	v := viper.New()
 
 	// YAML configuration file
-	v.SetConfigFile("pkg/config/values.yaml")
+	data, err := valuesYAML.ReadFile("values.yaml")
+	if err != nil {
+		return nil, err
+	}
+
+	v.SetConfigType("yaml")
+	if err := v.ReadConfig(bytes.NewReader(data)); err != nil {
+		return nil, err
+	}
 
 	// Default values
 	v.SetDefault("server.http.port", 8080)
@@ -39,11 +59,9 @@ func Load() (*Config, error) {
 
 	v.BindEnv("server.http.port")
 	v.BindEnv("server.grpc.port")
-
-	// Read YAML file
-	if err := v.ReadInConfig(); err != nil {
-		return nil, err
-	}
+	v.BindEnv("aerospike.host")
+	v.BindEnv("aerospike.port")
+	v.BindEnv("aerospike.namespace")
 
 	// Unmarshal into Config struct
 	var cfg Config
