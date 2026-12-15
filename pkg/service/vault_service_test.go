@@ -14,7 +14,7 @@ var _ = Describe("VaultService", func() {
 	var vaultService *VaultService
 
 	BeforeEach(func() {
-		vaultService = NewVaultService()
+		vaultService = NewVaultService(nil)
 	})
 
 	It("should create a vault", func() {

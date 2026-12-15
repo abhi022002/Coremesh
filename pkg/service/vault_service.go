@@ -4,15 +4,19 @@ import (
 	"context"
 
 	coremeshv1 "github.com/abhi022002/Coremesh/proto/gen/coremesh/v1"
+	as "github.com/aerospike/aerospike-client-go/v8"
 	"github.com/google/uuid"
 )
 
 type VaultService struct {
 	coremeshv1.UnimplementedSchemaServiceServer
+	client *as.Client
 }
 
-func NewVaultService() *VaultService {
-	return &VaultService{}
+func NewVaultService(client *as.Client) *VaultService {
+	return &VaultService{
+		client: client,
+	}
 }
 
 // CreateVault creates a new vault.
