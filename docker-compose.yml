@@ -1,0 +1,12 @@
+services:
+  aerospike:
+    image: aerospike/aerospike-server:8.2.0.2
+    command: ["--config-file", "/opt/aerospike/etc/aerospike.conf"]
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./deploy/aerospike/aerospike.conf:/opt/aerospike/etc/aerospike.conf:ro
+    ulimits:
+      nofile:
+        soft: 15000
+        hard: 15000

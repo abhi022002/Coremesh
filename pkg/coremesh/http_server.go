@@ -2,6 +2,7 @@ package coremesh
 
 import (
 	"context"
+	"net"
 	"net/http"
 
 	coremeshv1 "github.com/abhi022002/Coremesh/proto/gen/coremesh/v1"
@@ -11,7 +12,8 @@ import (
 )
 
 type HTTPServer struct {
-	server *http.Server
+	server   *http.Server
+	listener net.Listener
 }
 
 func NewHTTPServer(address string, grpcAddress string) (*HTTPServer, error) {
@@ -40,7 +42,13 @@ func NewHTTPServer(address string, grpcAddress string) (*HTTPServer, error) {
 }
 
 func (s *HTTPServer) Start() error {
-	return s.server.ListenAndServe()
+	listener, err := net.Listen("tcp", s.server.Addr)
+	if err != nil {
+		return err
+	}
+
+	s.listener = listener
+	return s.server.Serve(listener)
 }
 
 func (s *HTTPServer) Stop(ctx context.Context) error {
