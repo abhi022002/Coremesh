@@ -29,6 +29,23 @@ jobs:
       - name: Download dependencies
         run: go mod download
 
+      - name: Start Aerospike
+        run: docker compose up -d aerospike
+
+      - name: Wait for Aerospike
+        run: |
+          for i in {1..30}; do
+            if nc -z localhost 3000; then
+              echo "Aerospike is ready"
+              exit 0
+            fi
+            echo "Waiting for Aerospike..."
+            sleep 2
+          done
+          echo "Aerospike failed to start"
+          docker compose logs aerospike
+          exit 1
+
       - name: Check formatting
         run: |
           unformatted=$(gofmt -l .)
@@ -46,3 +63,7 @@ jobs:
 
       - name: Build
         run: go build ./...
+
+      - name: Stop Aerospike
+        if: always()
+        run: docker compose down
