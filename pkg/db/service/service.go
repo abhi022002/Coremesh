@@ -1,0 +1,11 @@
+package service
+
+import (
+	"context"
+
+	"github.com/abhi022002/Coremesh/pkg/db/entity/vault"
+)
+
+type Service interface {
+	CreateVault(ctx context.Context, s *vault.Set) error
+}

@@ -22,46 +22,44 @@ type GRPCServer struct {
 	stopHealthCheck chan struct{}
 }
 
-func NewGRPCServer(address string, client *as.Client) (*GRPCServer, error) {
-	// TCP listener
+func NewGRPCServer(
+	address string,
+	client *as.Client,
+	vaultService *service.VaultService,
+) (*GRPCServer, error) {
 	lis, err := net.Listen("tcp", address)
 	if err != nil {
 		return nil, err
 	}
 
-	// gRPC server
 	s := grpc.NewServer()
-	// gRPC health server
+
 	healthServer := health.NewServer()
 	healthServer.SetServingStatus(
 		"",
 		grpc_health_v1.HealthCheckResponse_NOT_SERVING,
 	)
 
-	// Register SchemaService implementation
-	coremeshv1.RegisterSchemaServiceServer(s, service.NewVaultService(client))
-	// Registering the health server
+	coremeshv1.RegisterSchemaServiceServer(s, vaultService)
 	grpc_health_v1.RegisterHealthServer(s, healthServer)
-	// reflection for Postman
 	reflection.Register(s)
 
-	return &GRPCServer{server: s,
+	return &GRPCServer{
+		server:          s,
 		listener:        lis,
 		healthServer:    healthServer,
 		client:          client,
-		stopHealthCheck: make(chan struct{})}, nil
+		stopHealthCheck: make(chan struct{}),
+	}, nil
 }
 
-// Starting the gRPC server
 func (g *GRPCServer) Start() error {
 	go g.monitorHealth()
 	return g.server.Serve(g.listener)
 }
 
-//health monitor
-
 func (g *GRPCServer) monitorHealth() {
-	ticker := time.NewTicker(1 * time.Second)
+	ticker := time.NewTicker(time.Second)
 	defer ticker.Stop()
 
 	for {
@@ -81,7 +79,6 @@ func (g *GRPCServer) monitorHealth() {
 	}
 }
 
-// Gracefully stop the server
 func (g *GRPCServer) Stop() {
 	close(g.stopHealthCheck)
 

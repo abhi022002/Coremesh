@@ -11,6 +11,10 @@ import (
 	"time"
 
 	"github.com/abhi022002/Coremesh/pkg/config"
+	dbservice "github.com/abhi022002/Coremesh/pkg/db/service"
+	"github.com/abhi022002/Coremesh/pkg/service"
+	"github.com/abhi022002/Coremesh/pkg/validation"
+
 	asdb "github.com/abhi022002/Coremesh/pkg/db/aerospike"
 	as "github.com/aerospike/aerospike-client-go/v8"
 )
@@ -32,7 +36,16 @@ func NewApp(cfg *config.Config) (*App, error) {
 		return nil, fmt.Errorf("initialize aerospike: %w", err)
 	}
 
-	grpcServer, err := NewGRPCServer(":"+grpcPort, client)
+	db := dbservice.NewDBService(client)
+	validator := validation.NewValidator()
+
+	vaultService := service.NewVaultService(
+		db,
+		validator,
+		cfg.Aerospike.Namespace,
+	)
+
+	grpcServer, err := NewGRPCServer(":"+grpcPort, client, vaultService)
 	if err != nil {
 		client.Close()
 		return nil, err
@@ -64,7 +77,6 @@ func (a *App) Run() error {
 
 	serverErr := make(chan error, 2)
 
-	// Start gRPC server
 	go func() {
 		log.Printf("Coremesh gRPC server listening on :%s", a.grpcPort)
 		if err := a.grpcServer.Start(); err != nil {
@@ -72,24 +84,23 @@ func (a *App) Run() error {
 		}
 	}()
 
-	// Start HTTP server
 	go func() {
 		if err := a.httpServer.Start(); err != nil &&
 			err != http.ErrServerClosed {
 			serverErr <- fmt.Errorf("HTTP server error: %w", err)
 		}
 	}()
+
 	var runErr error
+
 	select {
 	case <-ctx.Done():
 		log.Println("Shutting down servers...")
-
 	case err := <-serverErr:
 		log.Printf("Server failed: %v", err)
 		runErr = err
 	}
 
-	// Common cleanup for both shutdown and server errors.
 	shutdownCtx, cancel := context.WithTimeout(
 		context.Background(),
 		5*time.Second,
