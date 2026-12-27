@@ -3,18 +3,20 @@ package service
 import (
 	"context"
 	"fmt"
-
-	cerrors "github.com/abhi022002/Coremesh/internal/errors"
-	"github.com/abhi022002/Coremesh/pkg/db/entity"
-	dbservice "github.com/abhi022002/Coremesh/pkg/db/service"
-	"github.com/abhi022002/Coremesh/pkg/validation"
-	coremeshv1 "github.com/abhi022002/Coremesh/proto/gen/coremesh/v1"
+	"os"
+	"strconv"
 
 	aero "github.com/aerospike/aerospike-client-go/v8"
 	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+
+	cerrors "github.com/abhi022002/Coremesh/internal/errors"
+	"github.com/abhi022002/Coremesh/pkg/db/entity"
+	dbservice "github.com/abhi022002/Coremesh/pkg/db/service"
+	"github.com/abhi022002/Coremesh/pkg/validation"
+	coremeshv1 "github.com/abhi022002/Coremesh/proto/gen/coremesh/v1"
 )
 
 var _ = Describe("VaultService", func() {
@@ -132,7 +134,19 @@ var _ = Describe("VaultService", func() {
 	})
 
 	It("should return Internal when the database client is closed", func() {
-		client, clientErr := aero.NewClient("localhost", 3000)
+		host := os.Getenv("COREMESH_AEROSPIKE_HOST")
+		if host == "" {
+			host = "localhost"
+		}
+
+		port := 3000
+		if value := os.Getenv("COREMESH_AEROSPIKE_PORT"); value != "" {
+			var err error
+			port, err = strconv.Atoi(value)
+			Expect(err).NotTo(HaveOccurred())
+		}
+
+		client, clientErr := aero.NewClient(host, port)
 		Expect(clientErr).NotTo(HaveOccurred())
 
 		client.Close()
