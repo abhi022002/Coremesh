@@ -2,33 +2,58 @@ package service
 
 import (
 	"context"
+	"log"
 
+	cerrors "github.com/abhi022002/Coremesh/internal/errors"
+	dbservice "github.com/abhi022002/Coremesh/pkg/db/service"
+	"github.com/abhi022002/Coremesh/pkg/validation"
 	coremeshv1 "github.com/abhi022002/Coremesh/proto/gen/coremesh/v1"
-	as "github.com/aerospike/aerospike-client-go/v8"
-	"github.com/google/uuid"
+
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 )
 
 type VaultService struct {
 	coremeshv1.UnimplementedSchemaServiceServer
-	client *as.Client
+	db        dbservice.Service
+	validator *validation.Validator
+	namespace string
 }
 
-func NewVaultService(client *as.Client) *VaultService {
+func NewVaultService(
+	db dbservice.Service,
+	validator *validation.Validator,
+	namespace string,
+) *VaultService {
 	return &VaultService{
-		client: client,
+		db:        db,
+		validator: validator,
+		namespace: namespace,
 	}
 }
 
-// CreateVault creates a new vault.
+// CreateVault creates and persists a new vault.
 func (s *VaultService) CreateVault(
 	ctx context.Context,
 	req *coremeshv1.CreateVaultRequest,
 ) (*coremeshv1.CreateVaultResponse, error) {
 
-	vaultID := uuid.NewString()
+	v, err := buildVault(s.namespace, req)
+	if err != nil {
+		return nil, status.Error(codes.Internal, cerrors.MsgCreateVaultFailed)
+	}
+
+	if err := s.validator.ValidateCreateVaultRequest(v); err != nil {
+		return nil, err
+	}
+
+	if err := s.db.CreateVault(ctx, v); err != nil {
+		log.Printf("create vault: %v", err)
+		return nil, status.Error(codes.Internal, cerrors.MsgCreateVaultFailed)
+	}
 
 	return &coremeshv1.CreateVaultResponse{
-		VaultId: vaultID,
+		VaultId: v.VaultID(),
 	}, nil
 }
 
@@ -38,8 +63,16 @@ func (s *VaultService) GetVault(
 	req *coremeshv1.GetVaultRequest,
 ) (*coremeshv1.GetVaultResponse, error) {
 
+	v, err := s.db.GetVault(ctx, s.namespace, req.GetVaultId())
+	if err != nil {
+		log.Printf("get vault: %v", err)
+		return nil, status.Error(codes.NotFound, "vault not found")
+	}
+
 	return &coremeshv1.GetVaultResponse{
-		VaultId: req.GetVaultId(),
+		VaultId: v.VaultID(),
+		Name:    v.Name(),
+		Table:   v.TableBin().Name(),
 	}, nil
 }
 
@@ -48,7 +81,6 @@ func (s *VaultService) DeleteVault(
 	ctx context.Context,
 	req *coremeshv1.DeleteVaultRequest,
 ) (*coremeshv1.DeleteVaultResponse, error) {
-
 	return &coremeshv1.DeleteVaultResponse{
 		VaultId: req.GetVaultId(),
 	}, nil
@@ -59,7 +91,6 @@ func (s *VaultService) UpdateVault(
 	ctx context.Context,
 	req *coremeshv1.UpdateVaultRequest,
 ) (*coremeshv1.UpdateVaultResponse, error) {
-
 	return &coremeshv1.UpdateVaultResponse{
 		Vault: &coremeshv1.GetVaultResponse{
 			VaultId:     req.GetVaultId(),
@@ -70,12 +101,11 @@ func (s *VaultService) UpdateVault(
 	}, nil
 }
 
-// create list vaults
+// ListVaults lists vaults.
 func (s *VaultService) ListVaults(
 	ctx context.Context,
 	req *coremeshv1.ListVaultsRequest,
 ) (*coremeshv1.ListVaultsResponse, error) {
-
 	return &coremeshv1.ListVaultsResponse{
 		Vaults: []*coremeshv1.GetVaultResponse{
 			{
