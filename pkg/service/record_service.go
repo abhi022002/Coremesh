@@ -3,7 +3,10 @@ package service
 import (
 	"context"
 
+	coremesherrors "github.com/abhi022002/Coremesh/internal/errors"
 	coremeshv1 "github.com/abhi022002/Coremesh/proto/gen/coremesh/v1"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/structpb"
 )
 
@@ -109,6 +112,14 @@ func (s *RecordService) Get(
 	limit := req.GetLimit()
 	if limit == 0 {
 		limit = 10
+	}
+
+	if limit < 1 || limit > 100 {
+		return nil, status.Errorf(
+			codes.InvalidArgument,
+			coremesherrors.MsgInvalidLimit,
+			limit,
+		)
 	}
 
 	for i := int32(0); i < limit; i++ {
