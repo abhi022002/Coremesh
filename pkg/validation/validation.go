@@ -6,6 +6,7 @@ import (
 
 	cerrors "github.com/abhi022002/Coremesh/internal/errors"
 	"github.com/abhi022002/Coremesh/pkg/db/entity/vault"
+	"github.com/abhi022002/Coremesh/pkg/db/entity/vault/columns"
 
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
@@ -19,9 +20,52 @@ func NewValidator() *Validator {
 
 var validName = regexp.MustCompile(`^[A-Za-z0-9_]+$`)
 
+func validateColumns(cols []columns.Column) error {
+	usedNames := make(map[string]struct{}, len(cols))
+	usedIDs := make(map[string]struct{}, len(cols))
+
+	for _, col := range cols {
+		if col.Name == "" {
+			return status.Error(codes.InvalidArgument, cerrors.MsgColumnNameRequired)
+		}
+
+		if !validName.MatchString(col.Name) {
+			return status.Errorf(codes.InvalidArgument, cerrors.MsgInvalidColumnName, col.Name)
+		}
+
+		switch col.DataType {
+		case "string", "int", "float", "bool":
+		default:
+			return status.Errorf(
+				codes.InvalidArgument,
+				cerrors.MsgInvalidDataType,
+				col.Name,
+				col.DataType,
+			)
+		}
+
+		name := strings.ToLower(col.Name)
+		if _, exists := usedNames[name]; exists {
+			return status.Errorf(codes.InvalidArgument, cerrors.MsgDuplicateColumn, name)
+		}
+		usedNames[name] = struct{}{}
+
+		if col.ID == "" {
+			return status.Errorf(codes.InvalidArgument, cerrors.MsgMissingID, "column")
+		}
+
+		if _, exists := usedIDs[col.ID]; exists {
+			return status.Errorf(codes.InvalidArgument, cerrors.MsgDuplicateColumnID, col.ID)
+		}
+		usedIDs[col.ID] = struct{}{}
+	}
+
+	return nil
+}
+
 func (v *Validator) ValidateCreateVaultRequest(s *vault.Set) error {
 	if s == nil {
-		return status.Error(codes.InvalidArgument, "vault is required")
+		return status.Error(codes.InvalidArgument, cerrors.MsgVaultRequired)
 	}
 
 	if s.Name() == "" {
@@ -44,60 +88,8 @@ func (v *Validator) ValidateCreateVaultRequest(s *vault.Set) error {
 		return status.Error(codes.InvalidArgument, cerrors.MsgColumnsRequired)
 	}
 
-	usedNames := make(map[string]struct{})
-	usedIDs := make(map[string]struct{})
-
-	for _, col := range s.ColumnsBin().Columns() {
-		if col.Name == "" {
-			return status.Error(codes.InvalidArgument, cerrors.MsgColumnNameRequired)
-		}
-
-		if !validName.MatchString(col.Name) {
-			return status.Errorf(
-				codes.InvalidArgument,
-				cerrors.MsgInvalidColumnName,
-				col.Name,
-			)
-		}
-
-		// Accept only the exact lowercase data types.
-		switch col.DataType {
-		case "string", "int", "float", "bool":
-		default:
-			return status.Errorf(
-				codes.InvalidArgument,
-				cerrors.MsgInvalidDataType,
-				col.Name,
-				col.DataType,
-			)
-		}
-
-		name := strings.ToLower(col.Name)
-		if _, exists := usedNames[name]; exists {
-			return status.Errorf(
-				codes.InvalidArgument,
-				cerrors.MsgDuplicateColumn,
-				name,
-			)
-		}
-		usedNames[name] = struct{}{}
-
-		if col.ID == "" {
-			return status.Errorf(
-				codes.InvalidArgument,
-				cerrors.MsgMissingID,
-				"column",
-			)
-		}
-
-		if _, exists := usedIDs[col.ID]; exists {
-			return status.Errorf(
-				codes.InvalidArgument,
-				cerrors.MsgDuplicateColumnID,
-				col.ID,
-			)
-		}
-		usedIDs[col.ID] = struct{}{}
+	if err := validateColumns(s.ColumnsBin().Columns()); err != nil {
+		return err
 	}
 
 	if s.VaultID() == "" {
@@ -118,6 +110,87 @@ func (v *Validator) ValidateCreateVaultRequest(s *vault.Set) error {
 
 	if s.CreateTime() <= 0 {
 		return status.Error(codes.InvalidArgument, cerrors.MsgInvalidCreateTime)
+	}
+
+	return nil
+}
+
+// ValidateUpdateVaultRequest validates an update that only adds columns.
+func (v *Validator) ValidateUpdateVaultRequest(existing, updated *vault.Set) error {
+	if existing == nil || updated == nil {
+		return status.Error(codes.InvalidArgument, cerrors.MsgVaultRequired)
+	}
+
+	if existing.TableBin() == nil || updated.TableBin() == nil {
+		return status.Error(codes.InvalidArgument, cerrors.MsgTableNameRequired)
+	}
+
+	if existing.TableBin().Name() != updated.TableBin().Name() {
+		return status.Errorf(
+			codes.InvalidArgument,
+			cerrors.MsgTableNameChanged,
+			existing.TableBin().Name(),
+		)
+	}
+
+	if existing.ColumnsBin() == nil || updated.ColumnsBin() == nil {
+		return status.Error(codes.InvalidArgument, cerrors.MsgColumnsRequired)
+	}
+
+	oldColumns := existing.ColumnsBin().Columns()
+	newColumns := updated.ColumnsBin().Columns()
+
+	if err := validateColumns(newColumns); err != nil {
+		return err
+	}
+
+	updatedByName := make(map[string]columns.Column, len(newColumns))
+	for _, col := range newColumns {
+		updatedByName[col.Name] = col
+	}
+
+	for _, old := range oldColumns {
+		col, exists := updatedByName[old.Name]
+
+		if !exists {
+			return status.Errorf(
+				codes.InvalidArgument,
+				cerrors.MsgColumnRemoved,
+				old.Name,
+			)
+		}
+
+		if col.DataType != old.DataType {
+			return status.Errorf(
+				codes.InvalidArgument,
+				cerrors.MsgColumnTypeChanged,
+				old.Name,
+				old.DataType,
+				col.DataType,
+			)
+		}
+
+		if col.ID != old.ID {
+			return status.Errorf(
+				codes.InvalidArgument,
+				cerrors.MsgColumnIDChanged,
+				old.Name,
+			)
+		}
+	}
+
+	if len(newColumns) <= len(oldColumns) {
+		return status.Error(codes.InvalidArgument, cerrors.MsgNoNewColumns)
+	}
+
+	expectedVersion := existing.Version() + 1
+	if updated.Version() != expectedVersion {
+		return status.Errorf(
+			codes.InvalidArgument,
+			cerrors.MsgInvalidUpdateVersion,
+			expectedVersion,
+			updated.Version(),
+		)
 	}
 
 	return nil
