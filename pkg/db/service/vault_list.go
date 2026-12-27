@@ -4,8 +4,6 @@ import (
 	"context"
 	"fmt"
 
-	aero "github.com/aerospike/aerospike-client-go/v8"
-
 	"github.com/abhi022002/Coremesh/pkg/db/entity"
 	"github.com/abhi022002/Coremesh/pkg/db/entity/vault"
 )
@@ -50,6 +48,3 @@ func (s *DBServiceImpl) ListVaults(
 
 	return vaults, nil
 }
-
-// Ensure the Aerospike client API is used with the expected record type.
-var _ *aero.Recordset
