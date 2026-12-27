@@ -7,6 +7,8 @@ import (
 	. "github.com/onsi/gomega"
 
 	coremeshv1 "github.com/abhi022002/Coremesh/proto/gen/coremesh/v1"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/structpb"
 )
 
@@ -153,6 +155,40 @@ var _ = Describe("Record Service", func() {
 
 			Expect(err).NotTo(HaveOccurred())
 			Expect(res.Records).To(HaveLen(10))
+		})
+
+		It("accepts the maximum limit of 100", func() {
+			res, err := svc.Get(ctx, &coremeshv1.GetRequest{
+				TableName: "students",
+				Limit:     100,
+			})
+
+			Expect(err).NotTo(HaveOccurred())
+			Expect(res.Records).To(HaveLen(100))
+		})
+
+		It("rejects a negative limit", func() {
+			_, err := svc.Get(ctx, &coremeshv1.GetRequest{
+				TableName: "students",
+				Limit:     -1,
+			})
+
+			Expect(status.Code(err)).To(Equal(codes.InvalidArgument))
+			Expect(status.Convert(err).Message()).To(Equal(
+				"limit must be between 1 and 100, got -1",
+			))
+		})
+
+		It("rejects a limit greater than 100", func() {
+			_, err := svc.Get(ctx, &coremeshv1.GetRequest{
+				TableName: "students",
+				Limit:     101,
+			})
+
+			Expect(status.Code(err)).To(Equal(codes.InvalidArgument))
+			Expect(status.Convert(err).Message()).To(Equal(
+				"limit must be between 1 and 100, got 101",
+			))
 		})
 	})
 
